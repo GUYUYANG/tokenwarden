@@ -85,6 +85,9 @@ Two hidden multipliers show up in long sessions:
 2. **Loop waste / 循环浪费** — the agent retries the same diagnosis, touches the same files, or repeats the same failed fix without new evidence.
    代理重复同一种诊断、反复修改同一批文件，或者在没有新证据时继续提交同一种失败修复。
 
+Some GUI checks are different: clicking one thing and looking at the result may take a human seconds, while an agent needs coordinate automation, synthetic shortcuts, accessibility guesses, and repeated screenshots. Use the [manual verification escape hatch](docs/MANUAL-VERIFICATION.md) when machine proof costs far more than human confirmation.
+有些 GUI 检查正好相反：用户点一下、看一眼只需要几秒，代理却要坐标自动化、合成快捷键、猜测可访问树并反复截图。当机器取证明显比人工确认更贵时，使用[手动验证出口](docs/MANUAL-VERIFICATION.md)。
+
 TokenWarden is a small, local-first toolkit for making both visible and controllable. It does not call an LLM to police another LLM. It uses deterministic rules, structured telemetry, and host adapters.
 TokenWarden 是一个小型、本地优先的工具包，用来让这两类浪费可观察、可控制。它不会调用另一个 LLM 来“监督”当前 LLM，而是使用确定性规则、结构化遥测和宿主适配器。
 
@@ -112,6 +115,7 @@ When a summary loses that hierarchy, an old assumption can return as if it were 
 | **Session audit / 会话审计** | Where did calls, tokens, repeated output, and context pressure go?<br>调用、token、重复输出和上下文压力到底去了哪里？ | `tools/codex-session-audit.mjs` |
 | **Durable task memory / 持久任务记忆** | What must survive compaction without replaying the whole session?<br>压缩后必须保留什么，同时不必回放整段会话？ | `tools/codex-task-memory.mjs` |
 | **Loop breaker / 重复失败熔断** | Did the same failing outcome continue after repeated patches?<br>重复补丁后，同一个失败结果是否仍在继续？ | Included in task memory<br>内置于任务记忆 |
+| **Manual verification escape hatch / 手动验证出口** | When should a few-second human check replace a many-minute GUI automation loop?<br>什么时候应当用几秒钟的人工确认替代长时间 GUI 自动化？ | `docs/MANUAL-VERIFICATION.md` |
 | **Model-switch budget / 模型切换预算** | Is switching to a more expensive model at the current context size wasteful?<br>在当前上下文规模下，切换到更贵的模型是否浪费？ | `tools/codex-model-switch-guard.mjs` |
 | **Codex Hook installers / Codex Hook 安装器** | How do I wire this into a local Codex setup?<br>怎样接入本地 Codex 环境？ | `tools/install-codex-*.mjs` |
 | **DSH adapter / DSH 适配器** | How do I reuse the same principles in a DSH host?<br>怎样在 DSH 宿主中复用相同原则？ | `adapters/dsh/` |
@@ -185,6 +189,9 @@ An assistant hypothesis that the user has rejected remains rejected until new ev
 
 Read [Architecture / 架构](docs/ARCHITECTURE.md) and [Iteration principles / 迭代原则](docs/ITERATIONS.md) for the details.
 详细说明见[架构文档](docs/ARCHITECTURE.md)和[迭代原则](docs/ITERATIONS.md)。
+
+The [manual verification policy](docs/MANUAL-VERIFICATION.md) is guidance for agent behavior, not a deterministic Hook. It can reduce unnecessary GUI retries, but it cannot guarantee that every instruction-following agent applies it.
+[手动验证约定](docs/MANUAL-VERIFICATION.md)是代理行为指南，不是确定性 Hook。它能减少无谓的 GUI 重试，但不能保证每个遵循指令的代理都会触发。
 
 ## Privacy and safety / 隐私与安全
 

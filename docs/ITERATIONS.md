@@ -9,6 +9,7 @@ This file records general engineering decisions, not user tasks or session conte
 | v1 | Add structured audit and model-switch checks<br>增加结构化审计和模型切换检查 | Measure where replay pressure enters before changing context<br>修改上下文前先测量回放压力来自哪里 |
 | v2 | Split host integration from portable rules<br>拆开宿主集成与可移植规则 | Host event names and trust models change independently<br>宿主事件名和信任模型会独立变化 |
 | v0.1 public preview<br>v0.1 公开预览 | Add durable task memory and a repeated-failure breaker<br>增加持久任务记忆和重复失败熔断 | Summaries preserve text but can lose confirmed facts and rejected hypotheses<br>摘要能保留文本，却可能丢失确认事实和已否定假设 |
+| v0.1.2<br>v0.1.2 | Add a manual-verification escape hatch for short GUI checks<br>为短 GUI 检查增加手动验证出口 | Machine proof can cost minutes when human confirmation costs seconds<br>机器取证可能花几分钟，而人工确认只需几秒 |
 
 ## Recurring principles / 持续适用的原则
 
@@ -26,3 +27,5 @@ This file records general engineering decisions, not user tasks or session conte
    不需要完整历史时，只保存结构化计数和有界摘要。
 7. Make unknown states explicit and fail open when safety depends on missing telemetry.
    显式标记未知状态；当安全判断依赖缺失遥测时，选择安全放行。
+8. Match the verification method to the interaction cost.
+   让验证方法与交互成本匹配。

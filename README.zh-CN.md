@@ -69,6 +69,8 @@ AI 编程会话的开销和延迟，不只取决于最后一段回答，而近�
 1. **回放浪费**：历史思考、重复工具输出和过大的上下文在每一步再次发送。
 2. **循环浪费**：同一个假设、同一个失败验收、同一类补丁被重复执行，却没有新证据。
 
+有些 GUI 检查正好相反：用户点一下、看一眼只需要几秒，代理却要坐标自动化、合成快捷键、猜测可访问树并反复截图。当机器取证明显比人工确认更贵时，使用[手动验证出口](docs/MANUAL-VERIFICATION.md)。
+
 TokenWarden 用本地、确定性的规则和结构化遥测，把这两类问题变成可观察、可验证、可回滚的工程问题。它不会调用第二个模型来“监督”第一个模型。
 
 ## 最大的原理
@@ -97,6 +99,7 @@ TokenWarden 用本地、确定性的规则和结构化遥测，把这两类问�
 | 会话审计 | 调用、token、重复输出和上下文压力到底去了哪里 | `tools/codex-session-audit.mjs` |
 | 持久任务记忆 | 压缩后恢复事实，而不是回放整段对话 | `tools/codex-task-memory.mjs` |
 | 重复失败熔断 | 防止同一个失败方案被修很多遍 | 任务记忆内置 |
+| 手动验证出口 | 几秒钟的人工确认替代长时间 GUI 自动化 | `docs/MANUAL-VERIFICATION.md` |
 | 模型切换预算 | 大上下文切换到高价模型前先提醒或拦截 | `tools/codex-model-switch-guard.mjs` |
 | Codex Hook 安装 | 合并到本地 Hooks，不覆盖无关配置 | `tools/install-codex-*.mjs` |
 | DSH 适配器 | 复用相同原则到另一类宿主 | `adapters/dsh/` |
@@ -118,6 +121,8 @@ tokenwarden uninstall
 ```
 
 完整部署、环境变量和 DSH 适配说明见 [部署文档](docs/DEPLOYMENT.md) 与 [架构说明](docs/ARCHITECTURE.md)。
+
+[手动验证约定](docs/MANUAL-VERIFICATION.md)是代理行为指南，不是确定性 Hook。它能减少无谓的 GUI 重试，但不能保证每个遵循指令的代理都会触发。
 
 ## 隐私边界
 
